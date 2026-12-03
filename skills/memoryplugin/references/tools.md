@@ -21,8 +21,9 @@ Tool names below are the bare names; your client may prefix them (for example `m
 |---|---|
 | `recall_chat_history` | Search the user's imported past conversations across AI tools. Use when the user references an earlier discussion, wherever it happened. Supports a `queries` array for parallel multi-angle recall, per-query token budgets (roughly 300 to 1000), `before`/`after` date bounds, and a slower quality mode for hard queries. |
 | `chat_history_overview` | Summary of what chat history exists (sources, volume, time range). |
-| `get_conversation_summary` | Summary of one past conversation found via recall. |
-| `get_full_conversation` | Full transcript of one past conversation. Use sparingly, transcripts can be long. |
+| `find_conversations` | Look up past conversations by title (partial, case-insensitive). Returns each match's `conversationId`, `messageCount`, last activity and platform, newest first. Use when the user names a specific chat. |
+| `get_conversation_summary` | Summary of one past conversation found via recall or `find_conversations`. |
+| `get_full_conversation` | Transcript of one past conversation. Pass `fromMessage` and `toMessage` (counted from 1, both inclusive) to read a slice: the last 15 of `messageCount` messages are `messageCount - 14` to `messageCount`. Without a range it returns every message, so use that sparingly. |
 | `export_conversation` | Temporary download URL (expires in 15 minutes, no auth needed) for one past conversation as structured JSON. Fetch it yourself when a transcript is too long to read inline or you need it as a file for analysis; to read a short transcript, use `get_full_conversation` instead. |
 | `search_uploaded_files` | Search files the user uploaded to MemoryPlugin. |
 
@@ -30,4 +31,5 @@ Tool names below are the bare names; your client may prefix them (for example `m
 
 - Recall: `search_memories` with concrete nouns; 1 or 2 calls, then work. Broad orientation: `list_buckets` then `list_bucket_categories`, then `list_category_memories` only where relevant.
 - Store: `list_buckets` (if not already known this session), then `store_memory` per atomic fact.
+- Named chat: `find_conversations` with words from its title, then `get_full_conversation` with a range (for example the last 15 messages), widening the range only if you need more.
 - Cross-tool history: `recall_chat_history` (fan out with the `queries` array on multifaceted topics), then `get_conversation_summary` on promising sources, then `get_full_conversation` only if needed. When a transcript is too long to read inline or you need it as structured data, fetch the URL from `export_conversation` and work from the file.
