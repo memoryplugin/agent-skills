@@ -1,7 +1,7 @@
 {
   "name": "memoryplugin",
   "displayName": "MemoryPlugin",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "One memory. Every AI. Connects MemoryPlugin's memory server and teaches the agent to recall the user's long-term memory before assuming, and store durable facts before finishing.",
   "author": {
     "name": "MemoryPlugin",
@@ -10,5 +10,13 @@
   "homepage": "https://www.memoryplugin.com",
   "repository": "https://github.com/memoryplugin/agent-skills",
   "license": "MIT",
-  "keywords": ["memory", "long-term-memory", "recall", "context", "mcp", "chatgpt", "gemini", "cross-tool"]
+  "keywords": ["memory", "long-term-memory", "recall", "context", "mcp", "chatgpt", "gemini", "cross-tool"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.memoryplugin.com/agent-skill",
+  "supportUrl": "https://www.memoryplugin.com/support",
+  "privacyPolicyUrl": "https://www.memoryplugin.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.memoryplugin.com/tos",
+  "network": {
+    "hosts": ["www.memoryplugin.com", "*.supabase.co"]
+  }
 }
