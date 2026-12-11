@@ -1,7 +1,7 @@
 {
   "name": "memoryplugin",
   "displayName": "MemoryPlugin",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Connects Claude to your MemoryPlugin account through MemoryPlugin's MCP server, and adds a skill that describes when to search your saved memories and imported past conversations, and when to save new ones.",
   "author": {
     "name": "MemoryPlugin",
@@ -10,13 +10,16 @@
   "homepage": "https://www.memoryplugin.com",
   "repository": "https://github.com/memoryplugin/agent-skills",
   "license": "MIT",
-  "keywords": ["memory", "long-term-memory", "recall", "context", "mcp"],
+  "keywords": [
+    "memory",
+    "long-term-memory",
+    "recall",
+    "context",
+    "mcp"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.memoryplugin.com/agent-skill",
   "supportUrl": "https://www.memoryplugin.com/support",
   "privacyPolicyUrl": "https://www.memoryplugin.com/privacy-policy",
-  "termsOfServiceUrl": "https://www.memoryplugin.com/tos",
-  "network": {
-    "hosts": ["www.memoryplugin.com"]
-  }
+  "termsOfServiceUrl": "https://www.memoryplugin.com/tos"
 }
