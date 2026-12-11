@@ -5,14 +5,14 @@
     "email": "support@memoryplugin.com"
   },
   "metadata": {
-    "description": "Official MemoryPlugin plugin: one long-term memory for the user across every AI tool, recalled and kept current automatically.",
-    "version": "1.3.0"
+    "description": "MemoryPlugin's plugin for Claude Code: its MCP server and a skill for searching and saving memories.",
+    "version": "1.3.2"
   },
   "plugins": [
     {
       "name": "memoryplugin",
       "source": "./",
-      "description": "One memory. Every AI. Connects MemoryPlugin's memory server and teaches the agent to recall the user's long-term memory before assuming, and store durable facts before finishing.",
+      "description": "Connects Claude to your MemoryPlugin account through MemoryPlugin's MCP server, and adds a skill that describes when to search your saved memories and imported past conversations, and when to save new ones.",
       "tags": ["memory", "long-term-memory", "recall", "context", "mcp"]
     }
   ]
