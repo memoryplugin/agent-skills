@@ -15,7 +15,7 @@ Full overview, install matrix, and FAQ: [memoryplugin.com/agent-skill](https://w
 /plugin install memoryplugin@memoryplugin
 ```
 
-The plugin bundles the skill, the MemoryPlugin MCP server config (OAuth sign-in in the browser, no API keys), and a session-start hook that prints one line noting that MemoryPlugin is connected.
+The plugin bundles the skill and the MemoryPlugin MCP server config (OAuth sign-in in the browser, no API keys).
 
 ### Any agent that supports skills (Codex, Cursor, Copilot, Gemini CLI, Amp, opencode, Goose, and more)
 
@@ -42,11 +42,10 @@ A MemoryPlugin account: https://www.memoryplugin.com. The MCP server authenticat
 
 ## Data and privacy
 
-The plugin has three parts, and only the connector sends data anywhere:
+The plugin has two parts, and only the connector sends data anywhere:
 
 - **Connector**: Claude talks to MemoryPlugin's MCP server at `https://www.memoryplugin.com/api/mcp/mcp`, signed in to your own MemoryPlugin account with OAuth. It sends the search queries Claude makes, the memories Claude saves or edits, and requests to read your imported chat history and uploaded files. Everything is stored in your MemoryPlugin account, where you can view, edit, and delete it. When Claude exports one long past conversation, the connector returns a private download link on `www.memoryplugin.com` that expires after 15 minutes, and Claude fetches the file from that link.
 - **Skill**: plain instructions that tell Claude when to recall and when to save. It runs no code and sends nothing.
-- **Session-start reminder** (Claude Code and Cowork only): a hook that prints one fixed sentence noting that MemoryPlugin is connected. It reads nothing and sends nothing.
 
 The plugin contacts no host other than `www.memoryplugin.com`, and it never asks for API keys. Claude keeps the connector's OAuth sign-in the same way it does for any connector; the plugin itself stores nothing on your machine. Privacy policy: [memoryplugin.com/privacy-policy](https://www.memoryplugin.com/privacy-policy). Terms: [memoryplugin.com/tos](https://www.memoryplugin.com/tos). Support: [memoryplugin.com/support](https://www.memoryplugin.com/support).
 
